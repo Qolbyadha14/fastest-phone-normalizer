@@ -1,0 +1,9 @@
+# fastest-phone-normalizer
+
+[![make.fun](https://make.fun/badge/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984.svg)](https://make.fun/c/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984)
+[![rank](https://make.fun/badge/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984/Qolbyadha14/fastest-phone-normalizer/rank.svg)](https://make.fun/c/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984)
+[![reward](https://make.fun/badge/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984/Qolbyadha14/fastest-phone-normalizer/reward.svg)](https://make.fun/c/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984)
+
+Fastest Phone Normalizer entry for make.fun: reads messy international phone numbers, one per line, from `/input/<id>.in` and writes each in E.164 form (`+` followed by digits) or `INVALID` to `/output/<id>.out`, following the bounty's seven steps exactly — extension tail recognised and dropped, noise characters removed, one international prefix (`+`, `00` or `011`) taken, ten bare digits read as a North American number, the calling code matched against the table of 46 codes, one trunk `0` dropped where the table gives one (Italy keeps its `0`), and the national number checked against the table's lengths.
+
+Method: `main.ts` is the one-line shim the bounty rules prescribe for keeping a `main.mjs`. The program reads the whole input once as bytes and answers every line in a single left-to-right pass, allocating nothing per line: digits collect into a reused scratch, a certainly-invalid line is abandoned immediately and skipped with a native search, and the 46 calling codes live in two packed tables whose entries carry the allowed national lengths as a bit mask, the trunk flag and the Italy flag, so each line costs one table lookup. Answers are written as bytes into a preallocated buffer. Node.js standard library only, deterministic, no network.
